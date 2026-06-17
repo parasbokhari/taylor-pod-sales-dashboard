@@ -20,10 +20,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Package, ExternalLink, CalendarIcon, X } from "lucide-react";
+import { API_BASE } from "@/lib/api-config";
 import { cn } from "@/lib/utils";
 
-const API_BASE =
-  "https://parasbokhari1--ce4a306c26fe11f1a7f242dde27851f2.web.val.run";
 const PRODUCT_BASE_URL = "https://taylor.com/product-guide/";
 
 const PRESETS = [
