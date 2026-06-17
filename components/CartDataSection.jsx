@@ -21,7 +21,8 @@ import {
 } from "@/components/ui/table";
 
 // Change this if the product guide URL prefix ever changes
-const PRODUCT_BASE_URL = "https://taylor.com/product-guide/";
+const PRODUCT_BASE_URL =
+  "https://www-taylor-com.sandbox.hs-sites.com/print-on-demand/";
 
 function getAttributeKeys(variants) {
   const keys = new Set();
