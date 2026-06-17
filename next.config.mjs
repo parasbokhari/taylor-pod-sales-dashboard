@@ -4,7 +4,8 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "39614771.fs1.hubspotusercontent-na1.net",
+        hostname: "*.fs1.hubspotusercontent-na1.net",
+        pathname: "/hubfs/**",
       },
       {
         protocol: "https",
