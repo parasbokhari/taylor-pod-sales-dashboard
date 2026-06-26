@@ -35,6 +35,7 @@ function getAttributeKeys(variants) {
 function ProductRow({ product }) {
   const [open, setOpen] = useState(false);
   const attrKeys = getAttributeKeys(product.variants ?? []);
+  const hasVariantKeys = (product.variants ?? []).some((v) => v.variant_key);
   const hasImage = !!product.image_url;
 
   return (
@@ -99,6 +100,11 @@ function ProductRow({ product }) {
             <TableHeader>
               <TableRow className="bg-gray-50">
                 <TableHead className="text-xs font-medium">SKU</TableHead>
+                {hasVariantKeys && (
+                  <TableHead className="text-xs font-medium">
+                    Variant Key
+                  </TableHead>
+                )}
                 {attrKeys.map((k) => (
                   <TableHead key={k} className="text-xs font-medium">
                     {k}
@@ -107,11 +113,19 @@ function ProductRow({ product }) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(product.variants ?? []).map((variant) => (
-                <TableRow key={variant.sku} className="hover:bg-gray-50">
+              {(product.variants ?? []).map((variant, index) => (
+                <TableRow
+                  key={variant.variant_key ?? `${variant.sku}-${index}`}
+                  className="hover:bg-gray-50"
+                >
                   <TableCell className="font-mono text-xs font-medium">
                     {variant.sku}
                   </TableCell>
+                  {hasVariantKeys && (
+                    <TableCell className="font-mono text-xs text-muted-foreground">
+                      {variant.variant_key ?? "—"}
+                    </TableCell>
+                  )}
                   {attrKeys.map((k) => (
                     <TableCell
                       key={k}
