@@ -20,9 +20,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-// Change this if the product guide URL prefix ever changes
+// Change this if the product URL prefix ever changes
 const PRODUCT_BASE_URL =
-  "https://www-taylor-com.sandbox.hs-sites.com/print-on-demand/";
+  "https://pod-taylor-com.sandbox.hs-sites.com/product/";
 
 function getAttributeKeys(variants) {
   const keys = new Set();
