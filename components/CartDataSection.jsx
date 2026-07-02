@@ -35,7 +35,6 @@ function getAttributeKeys(variants) {
 function ProductRow({ product }) {
   const [open, setOpen] = useState(false);
   const attrKeys = getAttributeKeys(product.variants ?? []);
-  const hasVariantKeys = (product.variants ?? []).some((v) => v.variant_key);
   const hasImage = !!product.image_url;
 
   return (
@@ -43,7 +42,7 @@ function ProductRow({ product }) {
       {/* Product header */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between px-4 py-3 bg-white hover:bg-gray-50 transition-colors text-left"
+        className="w-full cursor-pointer flex items-center justify-between px-4 py-3 bg-white hover:bg-gray-50 transition-colors text-left"
       >
         <div className="flex items-center gap-3">
           {/* Product image or fallback icon */}
@@ -100,11 +99,6 @@ function ProductRow({ product }) {
             <TableHeader>
               <TableRow className="bg-gray-50">
                 <TableHead className="text-xs font-medium">SKU</TableHead>
-                {hasVariantKeys && (
-                  <TableHead className="text-xs font-medium">
-                    Variant Key
-                  </TableHead>
-                )}
                 {attrKeys.map((k) => (
                   <TableHead key={k} className="text-xs font-medium">
                     {k}
@@ -121,11 +115,6 @@ function ProductRow({ product }) {
                   <TableCell className="font-mono text-xs font-medium">
                     {variant.sku}
                   </TableCell>
-                  {hasVariantKeys && (
-                    <TableCell className="font-mono text-xs text-muted-foreground">
-                      {variant.variant_key ?? "—"}
-                    </TableCell>
-                  )}
                   {attrKeys.map((k) => (
                     <TableCell
                       key={k}

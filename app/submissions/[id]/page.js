@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/table";
 import { ArrowLeft, Mail, Calendar } from "lucide-react";
 import CartDataSection from "@/components/CartDataSection";
+import FormFieldsDialog from "@/components/FormFieldsDialog";
 
 export const revalidate = 10;
 
@@ -201,7 +202,9 @@ export default async function SubmissionDetailPage({ params }) {
                           {key}
                         </TableCell>
                         <TableCell className="text-xs break-all">
-                          {key.endsWith("_at") &&
+                          {key === "form_fields" ? (
+                            <FormFieldsDialog formFields={value} />
+                          ) : key.endsWith("_at") &&
                           (typeof value === "number" ||
                             typeof value === "string") ? (
                             formatDate(value)

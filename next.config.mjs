@@ -12,6 +12,21 @@ const nextConfig = {
         hostname: "www.taylor.com",
         pathname: "/hubfs/**",
       },
+      {
+        protocol: "https",
+        hostname: "taylor.com",
+        pathname: "/hubfs/**",
+      },
+      {
+        protocol: "https",
+        hostname: "pod.taylor.com",
+        pathname: "/hubfs/**",
+      },
+      {
+        protocol: "https",
+        hostname: "pod-taylor-com.sandbox.hs-sites.com",
+        pathname: "/hubfs/**",
+      },
     ],
   },
 };
