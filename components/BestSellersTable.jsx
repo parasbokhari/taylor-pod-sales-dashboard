@@ -23,7 +23,7 @@ import { Package, ExternalLink, CalendarIcon, X } from "lucide-react";
 import { API_BASE } from "@/lib/api-config";
 import { cn } from "@/lib/utils";
 
-const PRODUCT_BASE_URL = "https://pod-taylor-com.sandbox.hs-sites.com/product/";
+const PRODUCT_BASE_URL = "https://pod.taylor.com/product/";
 
 const PRESETS = [
   { label: "7 days", value: "7d" },

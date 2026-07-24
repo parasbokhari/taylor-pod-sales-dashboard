@@ -21,8 +21,7 @@ import {
 } from "@/components/ui/table";
 
 // Change this if the product URL prefix ever changes
-const PRODUCT_BASE_URL =
-  "https://pod-taylor-com.sandbox.hs-sites.com/product/";
+const PRODUCT_BASE_URL = "https://pod.taylor.com/product/";
 
 function getAttributeKeys(variants) {
   const keys = new Set();
