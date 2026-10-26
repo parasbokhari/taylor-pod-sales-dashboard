@@ -246,8 +246,8 @@ export default function SubmissionsTable({
                     [s.first_name, s.last_name].filter(Boolean).join(" ") ||
                     "—";
                   const initial = (
-                    s.first_name?.[0] ??
-                    s.last_name?.[0] ??
+                    s.first_name?.trim()[0] ??
+                    s.last_name?.trim()[0] ??
                     "?"
                   ).toUpperCase();
                   return (

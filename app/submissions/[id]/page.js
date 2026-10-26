@@ -77,7 +77,7 @@ export default async function SubmissionDetailPage({ params }) {
   const fullName =
     [first_name, last_name].filter(Boolean).join(" ") || "Unknown";
   const initials =
-    [first_name?.[0], last_name?.[0]].filter(Boolean).join("").toUpperCase() ||
+    [first_name?.trim()[0], last_name?.trim()[0]].filter(Boolean).join("").toUpperCase() ||
     "?";
   const totalOrdersByEmail = emailSubmissions.length;
 
