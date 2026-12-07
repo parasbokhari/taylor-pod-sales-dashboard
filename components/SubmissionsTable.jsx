@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef, useTransition } from "react";
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { formatDate } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -253,24 +254,19 @@ export default function SubmissionsTable({
                   return (
                     <TableRow
                       key={s.submission_id}
-                      className="cursor-pointer transition-colors"
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.backgroundColor = "#f4f4f5")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.backgroundColor = "")
-                      }
-                      onClick={() =>
-                        router.push(`/submissions/${s.submission_id}`)
-                      }
+                      className="relative hover:bg-[#f4f4f5]"
                     >
                       <TableCell>
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center text-[10px] font-semibold text-black shrink-0">
+                        <Link
+                          href={`/submissions/${s.submission_id}`}
+                          prefetch={false}
+                          className="flex items-center gap-2.5 after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+                        >
+                          <div aria-hidden="true" className="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center text-[10px] font-semibold text-black shrink-0">
                             {initial}
                           </div>
                           <span className="font-medium">{fullName}</span>
-                        </div>
+                        </Link>
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {s.email ?? "—"}
