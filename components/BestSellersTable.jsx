@@ -20,7 +20,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Package, ExternalLink, CalendarIcon, X } from "lucide-react";
-import { API_BASE } from "@/lib/api-config";
+import { loadBestSellers } from "@/app/best-sellers/actions";
 import { cn } from "@/lib/utils";
 
 const PRODUCT_BASE_URL = "https://pod.taylor.com/product/";
@@ -76,15 +76,7 @@ export default function BestSellersTable({
   async function fetchData(params) {
     setLoading(true);
     try {
-      const url = new URL(API_BASE);
-      url.searchParams.set("mode", "bestsellers");
-      url.searchParams.set("top", "40");
-      Object.entries(params).forEach(
-        ([k, v]) => v && url.searchParams.set(k, v),
-      );
-      const res = await fetch(url.toString());
-      const json = await res.json();
-      setData(json);
+      setData(await loadBestSellers(params));
     } catch (e) {
       console.error("Failed to fetch bestsellers:", e);
     } finally {
